@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trenino ciuf ciuf</title>
+</head>
+
+<body>
+    <!-- sezione per raccogliere dati -->
+    <section class="section dataCollection">
+        <h1>calcola il prezzo del tuo biglietto</h1>
+        <form id="submitTicketData" action="">
+            <div class="data">
+                <label for="nameSurname">Nome e Cognome</label>
+                <input id="nameSurname" type="text">
+                <label for="kmToGo">KM da percorrere</label>
+                <input id="kmToGo" type="number">
+                <label for="ageRange">Quanti anni hai</label>
+                <select name="" id="ageRange">
+                    <option value="junior">Junior (under 18)</option>
+                    <option value="adult">Maggiorenne (tra i 18 e i 65)</option>
+                    <option value="senior">Senior (over 65)</option>
+                </select>
+            </div>
+            <button type="submit">Genera</button>
+            <button>Annulla</button>
+
+        </form>
+    </section>
+    <!-- sezione render biglietto -->
+    <section class="section dataRendering">
+        <h2>Dettaglio Passeggeri</h2>
+        <div class="container renderContainer">
+            <div class="left">
+                <h3 class="passenger__nameSurname__title">Nome passeggero</h3>
+                <p class="passenger__nameSurname"></p>
+            </div>
+            <table class="right">
+                <thead>
+                    <tr>
+                        <th>Offerta</th>
+                        <th>Carrozza</th>
+                        <th>Codice</th>
+                        <th>Costo</th>
+                    </tr>
+                </thead>
+                <tbody class="renderContainer">
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <script src="./index.js"></script>
+</body>
+
+</html>
