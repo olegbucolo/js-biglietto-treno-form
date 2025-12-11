@@ -8,17 +8,24 @@ form.addEventListener('submit', (e) => {
 })
 
 // FUNZIONI UTILIZZATE
-
+// funzione 
 function calcTicketType(ageRange) {
-
-    switch(ageRange){
+    switch (ageRange) {
         case 'junior':
             return "Biglietto Junior";
-        case 'senior': 
+        case 'senior':
             return "Biglietto Senior"
         default:
             return "Biglietto Standard";
     }
+}
+
+function calcCarrozza() {
+    return Math.floor(Math.random() * 8 + 1)
+}
+
+function calcCodiceCP(){
+    return Math.floor(Math.random() * (99000 - 11111) + 11111)
 }
 
 function calcTicketPrice(kmToGo, ageRange) {
@@ -26,26 +33,26 @@ function calcTicketPrice(kmToGo, ageRange) {
     const discountJunior = 20
     const discountSenior = 40
     let price = kmToGo * pricePerKM;
-    switch (ageRange){
+    
+    switch (ageRange) {
         case 'junior':
-            price = price - (price / 100 * discountJunior)    
+            price = price - (price / 100 * discountJunior)
             return price.toFixed(2)
         case 'senior':
-            price = price - (price / 100 * discountSenior)    
+            price = price - (price / 100 * discountSenior)
             return price.toFixed(2)
         default:
             return price.toFixed(2)
     }
-
-
 }
 
 function renderTicketData(nameUsername, kmToGo, ageRange) {
     console.log('nameSurname:', nameUsername, 'kmToGo:', kmToGo, 'age:', ageRange)
 
-
     calcTicketType(ageRange) // OK
-    console.log('calc price', calcTicketPrice(kmToGo, ageRange));
+    calcCarrozza() // OK 
+    calcCodiceCP() // OK
+    calcTicketPrice(kmToGo, ageRange) // OK 
 
     const renderContainer = document.getElementById('renderContainer');
     // const renderTr = 
