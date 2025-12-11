@@ -4,7 +4,10 @@ form.addEventListener('submit', (e) => {
     const nameUsername = document.getElementById('nameSurname').value;
     const kmToGo = parseFloat(document.getElementById('kmToGo').value)
     const ageRange = document.getElementById('ageRange').value;
-    renderTicketData(nameUsername, kmToGo, ageRange);
+    ;
+    const renderContainer = document.getElementById('renderContainer');
+    renderContainer.innerHTML += renderTicketData(nameUsername, kmToGo, ageRange);
+
 })
 
 // FUNZIONI UTILIZZATE
@@ -24,7 +27,7 @@ function calcCarrozza() {
     return Math.floor(Math.random() * 8 + 1)
 }
 
-function calcCodiceCP(){
+function calcCodiceCP() {
     return Math.floor(Math.random() * (99000 - 11111) + 11111)
 }
 
@@ -33,7 +36,7 @@ function calcTicketPrice(kmToGo, ageRange) {
     const discountJunior = 20
     const discountSenior = 40
     let price = kmToGo * pricePerKM;
-    
+
     switch (ageRange) {
         case 'junior':
             price = price - (price / 100 * discountJunior)
@@ -49,15 +52,41 @@ function calcTicketPrice(kmToGo, ageRange) {
 function renderTicketData(nameUsername, kmToGo, ageRange) {
     console.log('nameSurname:', nameUsername, 'kmToGo:', kmToGo, 'age:', ageRange)
 
-    const renderContainer = document.getElementById('renderContainer');
-    const renderTr = 
-    `<tr>
-        <td>${calcTicketType(ageRange)}</td>
-        <td>${calcCarrozza()}</td>
-        <td>${calcCodiceCP()}</td>
-        <td>${calcTicketPrice(kmToGo, ageRange)}</td>
+    let error;
+    if (nameUsername == "") {
+        console.log('aggiunti un nome e cognome valido')
+        error = `
+        <div class="error">
+            <h2> Il nome e cognome che hai inserito non son validi</h2>
+        </div>`
+        return error
+    }
+
+    if (isNaN(kmToGo)) {
+        console.log('compile the fields properly');
+
+        error = `
+        <div class="error">
+            <h2> I km che hai inserito non son validi</h2>
+        </div>`
+        return error
+    }
+
+    const renderType = calcTicketType(ageRange);
+    const renderCarrozza = calcCarrozza();
+    const renderCP = calcCodiceCP();
+    const renderPrice = calcTicketPrice(kmToGo, ageRange);
+
+    const renderTr = `
+    <tr>
+        <td>${nameUsername}</td>
+        <td>${renderType}</td>
+        <td>${renderCarrozza}</td>
+        <td>${renderCP}</td>
+        <td>${renderPrice} €</td>
     </tr>`
 
-    renderContainer.innerHTML += renderTr;
+
     console.log(renderTr)
+    return renderTr;
 }

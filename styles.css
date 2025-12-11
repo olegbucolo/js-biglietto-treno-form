@@ -17,16 +17,18 @@ html{
 
 body{
     background-color: var(--dark-color--01);
+    color: var(--dark-color--01)
 }
 
 section{
     margin-top: 2rem;
+    
 }
 
 .section__title{
-    text-align: center;
     text-transform: uppercase;
-    color: var(--light-color--01)
+    color: var(--light-color--01);
+    text-align: center;
 }
 
 .form__wrapper, .container__wrapper{
@@ -34,4 +36,89 @@ section{
     margin: 2.5rem 5rem;
     border-radius: 1rem;
     padding: 2.5rem;
+    
+}
+
+.form__wrapper{
+    text-align: center;
+}
+
+label{
+    text-align: start;
+    display: block;
+    margin-bottom: .8rem;
+    font-size: 1.6rem;
+}
+
+input, select{
+    border: none;
+    padding: .6rem 1rem;
+    border-radius: 1rem;
+}
+
+.form__wrapper .data{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+button{
+    border: none;
+    background-color: var(--dark-color--01);
+    color: var(--light-color--01);
+    padding: .8rem 1.6rem;
+    border-radius: 1rem;
+    margin: 5rem 1rem 0;
+    font-weight: 800;
+    box-shadow: .5rem .5rem .5rem -.5rem var(--dark-color--02);
+}
+
+button:active{
+
+    padding: .6rem 1.4rem;
+    transition: all .2s ease;
+}
+
+.data__container{
+    width: 100%;
+    display: flex;
+}
+
+.data__header{
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+}
+
+table{
+    font-size: 1.6rem;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left; /* aligns text to start */
+}
+
+td{
+    padding: .5rem 0;
+}
+
+
+
+#renderContainer tr:nth-of-type(odd) {
+    background-color: var(--light-color--02);
+    color: var(--light-color--01);
+    border-collapse: collapse;
+    border: none;
+}
+
+#renderContainer{
+    position: relative;
+}
+
+.error h2{
+
+    background-color: red !important;
+    color: var(--light-color--01)
 }
