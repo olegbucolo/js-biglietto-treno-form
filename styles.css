@@ -1,0 +1,37 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+html{
+    font-size: 10px;
+}
+
+:root{
+    --dark-color--01: #234C6A;
+    --dark-color--02: #1B3C53;
+    --light-color--01: #E3E3E3;
+    --light-color--02: #456882;
+}
+
+body{
+    background-color: var(--dark-color--01);
+}
+
+section{
+    margin-top: 2rem;
+}
+
+.section__title{
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--light-color--01)
+}
+
+.form__wrapper, .container__wrapper{
+    background-color: var(--light-color--01);
+    margin: 2.5rem 5rem;
+    border-radius: 1rem;
+    padding: 2.5rem;
+}

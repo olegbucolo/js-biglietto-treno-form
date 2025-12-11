@@ -4,23 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
     <title>Trenino ciuf ciuf</title>
 </head>
 
 <body>
     <!-- sezione per raccogliere dati -->
     <section class="section dataCollection">
-        <h1>calcola il prezzo del tuo biglietto</h1>
-        <form id="submitTicketData" action="">
+        <h1 class="section__title">calcola il prezzo del tuo biglietto</h1>
+        <form class="form__wrapper" id="submitTicketData" action="">
             <div class="data">
                 <label for="nameSurname">Nome e Cognome</label>
                 <input id="nameSurname" type="text">
+
                 <label for="kmToGo">KM da percorrere</label>
                 <input id="kmToGo" type="number">
+                
                 <label for="ageRange">Quanti anni hai</label>
                 <select name="" id="ageRange">
                     <option value="junior">Junior (under 18)</option>
-                    <option value="adult">Maggiorenne (tra i 18 e i 65)</option>
+                    <option value="adult" selected>Maggiorenne (tra i 18 e i 65)</option>
                     <option value="senior">Senior (over 65)</option>
                 </select>
             </div>
@@ -31,25 +34,28 @@
     </section>
     <!-- sezione render biglietto -->
     <section class="section dataRendering">
-        <h2>Dettaglio Passeggeri</h2>
-        <div class="container renderContainer">
-            <div class="left">
-                <h3 class="passenger__nameSurname__title">Nome passeggero</h3>
-                <p class="passenger__nameSurname"></p>
+        <h1 class="section__title">il tuo biglietto</h1>
+        <div class="container__wrapper renderContainer">
+            <h2>Dettaglio passeggeri</h2>
+            <div class="data__container">
+                <div class="left">
+                    <h3 class="passenger__nameSurname__title">Nome passeggero</h3>
+                    <p class="passenger__nameSurname"></p>
+                </div>
+                <table class="right">
+                    <thead>
+                        <tr>
+                            <th>Offerta</th>
+                            <th>Carrozza</th>
+                            <th>Codice</th>
+                            <th>Costo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="renderContainer">
+                
+                    </tbody>
+                </table>
             </div>
-            <table class="right">
-                <thead>
-                    <tr>
-                        <th>Offerta</th>
-                        <th>Carrozza</th>
-                        <th>Codice</th>
-                        <th>Costo</th>
-                    </tr>
-                </thead>
-                <tbody class="renderContainer">
-                    
-                </tbody>
-            </table>
         </div>
     </section>
     <script src="./index.js"></script>

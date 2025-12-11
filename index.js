@@ -49,17 +49,15 @@ function calcTicketPrice(kmToGo, ageRange) {
 function renderTicketData(nameUsername, kmToGo, ageRange) {
     console.log('nameSurname:', nameUsername, 'kmToGo:', kmToGo, 'age:', ageRange)
 
-    calcTicketType(ageRange) // OK
-    calcCarrozza() // OK 
-    calcCodiceCP() // OK
-    calcTicketPrice(kmToGo, ageRange) // OK 
-
     const renderContainer = document.getElementById('renderContainer');
-    // const renderTr = 
-    // `<tr>
-    //     <td>${renderOffer}</td>
-    //     <td>${renderCarrozza}</td>
-    //     <td>${renderCPCode}</td>
-    //     <td>${renderPrice}</td>
-    // </tr>`
+    const renderTr = 
+    `<tr>
+        <td>${calcTicketType(ageRange)}</td>
+        <td>${calcCarrozza()}</td>
+        <td>${calcCodiceCP()}</td>
+        <td>${calcTicketPrice(kmToGo, ageRange)}</td>
+    </tr>`
+
+    renderContainer.innerHTML += renderTr;
+    console.log(renderTr)
 }
